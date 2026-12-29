@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دار للأثاث | أصالة تحكي الجمال</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#faf8f4;color:#352c25}
+header{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0000000c;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:bold;color:#805b3e}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav a{color:#493a2d;text-decoration:none;font-size:14px}
+nav a:hover{color:#b17a4d}
+.hero{min-height:440px;background:linear-gradient(90deg,#34271cdd,#34271c55),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600') center/cover;display:flex;align-items:center;padding:60px 9%;color:white}
+.hero-content{max-width:520px}
+.hero h1{font-size:46px;margin-bottom:18px;line-height:1.5}
+.hero p{font-size:17px;line-height:2;margin-bottom:25px}
+.btn{background:#a87850;color:white;padding:13px 25px;border:0;border-radius:7px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#805b3e}
+section{padding:55px 8%}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:29px;color:#795638;margin-bottom:10px}
+.section-title p{color:#887d72}
+.categories{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.category{border:1px solid #cbb69f;background:white;padding:10px 20px;border-radius:25px;cursor:pointer;color:#654a35}
+.category.active,.category:hover{background:#805b3e;color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:23px}
+.product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px #0000000c;position:relative}
+.product img{width:100%;height:210px;object-fit:cover}
+.product-info{padding:17px}
+.product-info h3{margin-bottom:10px}
+.price{color:#a87850;font-weight:bold;margin-bottom:12px}
+.favorite{position:absolute;top:12px;left:12px;background:white;border:0;border-radius:50%;width:38px;height:38px;font-size:21px;cursor:pointer}
+.favorite.selected{color:#c43b50}
+.search{display:block;margin:0 auto 25px;max-width:420px;width:100%;padding:13px;border:1px solid #d6c8b8;border-radius:7px;font-size:15px}
+.planner{background:#eee6dc}
+.planner-box{max-width:700px;margin:auto;background:white;padding:25px;border-radius:12px}
+.planner-box label{display:block;margin-bottom:12px;font-weight:bold}
+.planner-box textarea{width:100%;height:120px;padding:14px;border:1px solid #d6c8b8;border-radius:7px;font-family:inherit;resize:vertical;margin-bottom:15px}
+#saveMessage{margin-top:12px;color:#39744a}
+.about{text-align:center;line-height:2.2;max-width:750px;margin:auto}
+footer{background:#352c25;color:white;text-align:center;padding:28px}
+@media(max-width:650px){
+ header{flex-direction:column;gap:15px}
+ nav{justify-content:center;gap:13px}
+ .hero h1{font-size:32px}
+ .hero{min-height:370px}
+ section{padding:40px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">دار للأثاث</div>
+ <nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#products">الأثاث</a>
+  <a href="#favorites">المفضلة ❤️</a>
+  <a href="#planner">تخطيط الأثاث</a>
+  <a href="#about">من نحن</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <div class="hero-content">
+  <h1>دار للأثاث<br>أصالة تحكي الجمال</h1>
+  <p>اكتشفي جمال الأثاث المستوحى من التراث اليمني، حيث تلتقي الأصالة مع الأناقة في تفاصيل كل قطعة.</p>
+  <a href="#products" class="btn">اكتشفي مجموعتنا</a>
+ </div>
+</div>
+
+<section id="products">
+ <div class="section-title">
+  <h2>اكتشفي مجموعتنا</h2>
+  <p>قطع أثاث تجمع بين الراحة والجمال والأصالة</p>
+ </div>
+
+ <input class="search" id="search" placeholder="ابحثي عن قطعة أثاث..." oninput="renderProducts()">
+
+ <div class="categories">
+  <button class="category active" onclick="filter('الكل',this)">الكل</button>
+  <button class="category" onclick="filter('مجالس',this)">المجالس</button>
+  <button class="category" onclick="filter('غرف النوم',this)">غرف النوم</button>
+  <button class="category" onclick="filter('ديكور',this)">الديكور</button>
+ </div>
+
+ <div class="products" id="productsList"></div>
+</section>
+
+<section id="favorites">
+ <div class="section-title">
+  <h2>قائمة المفضلة ❤️</h2>
+  <p>القطع التي اخترتِ الاحتفاظ بها</p>
+ </div>
+ <div class="products" id="favoritesList"></div>
+</section>
+
+<section class="planner" id="planner">
+ <div class="section-title">
+  <h2>خططي لمساحتك</h2>
+  <p>اكتبي أفكارك وتفاصيل تنسيق الأثاث الذي تحلمين به</p>
+ </div>
+ <div class="planner-box">
+  <label for="plan">ملاحظات وتفاصيل التصميم:</label>
+  <textarea id="plan" placeholder="مثلاً: أريد تنسيق مجلس بطابع يمني تقليدي وألوان دافئة..."></textarea>
+  <button class="btn" onclick="savePlan()">حفظ التخطيط</button>
+  <p id="saveMessage"></p>
+ </div>
+</section>
+
+<section id="about">
+ <div class="section-title"><h2>من نحن</h2></div>
+ <div class="about">
+  دار للأثاث وجهتك لاكتشاف جمال الأثاث والديكور المستوحى من التراث اليمني.
+  نسعى إلى تقديم تصاميم تجمع بين عراقة الماضي وجمال الحاضر،
+  لنمنح كل مساحة روحاً خاصة ولمسة من الأصالة.
+ </div>
+</section>
+
+<footer>
+ <h3>دار للأثاث</h3>
+ <p>الأصالة في كل تفصيل | جميع الحقوق محفوظة 2026</p>
+</footer>
+
+<script>
+const products=[
+ {id:1,name:"مجلس يمني تراثي",cat:"مجالس",price:"450",img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600"},
+ {id:2,name:"كنبة كلاسيكية",cat:"مجالس",price:"380",img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"},
+ {id:3,name:"غرفة نوم أنيقة",cat:"غرف النوم",price:"650",img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600"},
+ {id:4,name:"طاولة خشبية",cat:"ديكور",price:"120",img:"https://images.unsplash.com/photo-1499933374294-4584851497cc?w=600"},
+ {id:5,name:"كرسي بتصميم مميز",cat:"مجالس",price:"180",img:"https://images.unsplash.com/photo-1503602642458-232111445657?w=600"},
+ {id:6,name:"مصباح ديكوري",cat:"ديكور",price:"75",img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"}
+];
+
+let selectedCategory="الكل";
+let favorites=JSON.parse(localStorage.getItem("darFavorites")||"[]");
+
+function renderProducts(){
+ const search=document.getElementById("search").value.trim().toLowerCase();
+ const filtered=products.filter(p=>
+  (selectedCategory==="الكل"||p.cat===selectedCategory)&&
+  p.name.toLowerCase().includes(search)
+ );
+ document.getElementById("productsList").innerHTML=filtered.map(card).join("");
+ renderFavorites();
+}
+
+function card(p){
+ return `<article class="product">
+  <img src="${p.img}" alt="${p.name}">
+  <button class="favorite ${favorites.includes(p.id)?"selected":""}" onclick="toggleFavorite(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button>
+  <div class="product-info">
+   <h3>${p.name}</h3>
+   <p>${p.cat}</p>
+   <p class="price">${p.price} $</p>
+  </div>
+ </article>`;
+}
+
+function filter(category,button){
+ selectedCategory=category;
+ document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts();
+}
+
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.setItem("darFavorites",JSON.stringify(favorites));
+ renderProducts();
+}
+
+function renderFavorites(){
+ const items=products.filter(p=>favorites.includes(p.id));
+ document.getElementById("favoritesList").innerHTML=items.length?items.map(card).join(""):"<p>لم تضيفي أي منتجات للمفضلة بعد.</p>";
+}
+
+function savePlan(){
+ const value=document.getElementById("plan").value;
+ localStorage.setItem("darPlan",value);
+ document.getElementById("saveMessage").textContent="تم حفظ تخطيطك بنجاح ❤️";
+}
+
+document.getElementById("plan").value=localStorage.getItem("darPlan")||"";
+renderProducts();
+</script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  
+    const firebaseConfig = {
+      apiKey: "AIzaSyBfp-_HYfpZ7uX30hdDe46iYHSBTe1GNck",
+      authDomain: "darfurniture.firebaseapp.com",
+      projectId: "darfurniture",
+      storageBucket: "darfurniture.firebasestorage.app",
+      messagingSenderId: "47231832548",
+      appId: "1:47231832548:web:6d72d616ad456c2c2277f1"
+    };
+  
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+  
+    window.saveStudentData = async function () {
+      try {
+        await addDoc(collection(db, "students"), {
+          studentName: "Taghreed Alharazi",
+          project: "DarFurniture",
+          testValue: "Firebase Test 2026"
+        });
+  
+        alert("تم حفظ البيانات بنجاح في Firebase");
+      } catch (error) {
+        console.error(error);
+        alert("حدث خطأ أثناء الحفظ: " + error.message);
+      }
+    };
+  
+    window.readStudentData = async function () {
+      try {
+        const result = await getDocs(collection(db, "students"));
+        console.log(result.docs.map(doc => doc.data()));
+      } catch (error) {
+        console.error(error);
+        alert("حدث خطأ أثناء قراءة البيانات: " + error.message);
+      }
+    };
+  </script>
+  <section style="padding:30px;text-align:center;background:#f8f1e8">
+    <h2>اختبار قاعدة بيانات Firebase</h2>
+    <button onclick="saveStudentData()">
+      حفظ بيانات الاختبار
+    </button>
+    <button onclick="readStudentData()">
+      قراءة البيانات
+    </button>
+  </section>
+</body>
+</html>
